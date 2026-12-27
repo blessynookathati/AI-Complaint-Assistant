@@ -5,29 +5,28 @@ import {
   ListTodo,
   BrainCircuit,
   AlertOctagon,
-  Flame,
-  ShieldCheck,
-  RotateCcw,
-  Sparkles,
-  ChevronRight
+  ShieldCheck
 } from 'lucide-react';
+
 import { useComplaints } from '../context/ComplaintContext';
 
 export function Sidebar({ mobileOpen, setMobileOpen }) {
-  const { activeTab, setActiveTab, metrics, resetToDefaultData } = useComplaints();
+  const {
+    activeTab,
+    setActiveTab,
+    metrics
+  } = useComplaints();
 
   const navItems = [
     {
       id: 'dashboard',
       label: 'Dashboard',
-      icon: LayoutDashboard,
-      badge: null
+      icon: LayoutDashboard
     },
     {
       id: 'submit',
-      label: 'Submit Complaint',
-      icon: PlusCircle,
-      badge: null
+      label: 'Register Complaint',
+      icon: PlusCircle
     },
     {
       id: 'complaints',
@@ -37,107 +36,101 @@ export function Sidebar({ mobileOpen, setMobileOpen }) {
     },
     {
       id: 'ai-analysis',
-      label: 'AI Grievance Triage',
-      icon: BrainCircuit,
-      badge: 'CivicBERT'
+      label: 'Complaint Classification',
+      icon: BrainCircuit
     },
     {
       id: 'emergency',
       label: 'Emergency Alerts',
       icon: AlertOctagon,
-      badge: metrics.emergencyCount > 0 ? metrics.emergencyCount : null,
-      badgeType: 'danger'
-    },
-    {
-      id: 'hotspots',
-      label: 'Hotspot Analytics',
-      icon: Flame,
-      badge: '5 Zones'
+      badge: metrics.emergencyCount || null,
+      danger: true
     }
   ];
 
   const handleNavClick = (id) => {
     setActiveTab(id);
-    if (setMobileOpen) setMobileOpen(false);
+    setMobileOpen(false);
   };
 
   return (
     <>
-      <aside className={`civic-sidebar ${mobileOpen ? 'mobile-open' : ''}`}>
+      <aside
+        className={`civic-sidebar ${
+          mobileOpen ? 'mobile-open' : ''
+        }`}
+      >
+
         <div className="sidebar-brand">
           <div className="brand-icon-box">
-            <ShieldCheck size={24} strokeWidth={2.5} />
+            <ShieldCheck size={25} />
           </div>
+
           <div className="brand-text">
-            <h1>CivicPulse <span>AI</span></h1>
-            <p>Smart City Ops</p>
+            <h1>CivicPulse</h1>
+            <p>Municipal Services</p>
           </div>
         </div>
 
         <nav className="sidebar-nav">
-          <div className="nav-section-title">Operations Console</div>
-          {navItems.map((item) => {
+
+          <div className="nav-section-title">
+            MAIN MENU
+          </div>
+
+          {navItems.map(item => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
+
             return (
               <button
                 key={item.id}
-                onClick={() => handleNavClick(item.id)}
-                className={`nav-item ${isActive ? 'active' : ''}`}
                 id={`nav-${item.id}`}
+                className={`nav-item ${
+                  isActive ? 'active' : ''
+                }`}
+                onClick={() => handleNavClick(item.id)}
+                aria-current={isActive ? 'page' : undefined}
               >
+
                 <div className="nav-item-content">
-                  <Icon size={18} strokeWidth={isActive ? 2.5 : 2} />
+                  <Icon size={19} />
                   <span>{item.label}</span>
                 </div>
-                {item.badge !== null && (
-                  <span className={`nav-badge ${item.badgeType === 'danger' ? 'danger' : 'neutral'}`}>
+
+                {item.badge != null && (
+                  <span
+                    className={`nav-badge ${
+                      item.danger ? 'danger' : 'neutral'
+                    }`}
+                  >
                     {item.badge}
                   </span>
                 )}
+
               </button>
             );
           })}
+
         </nav>
 
         <div className="sidebar-footer">
-          <div className="ai-engine-status">
-            <div className="ai-engine-status-header">
-              <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                <Sparkles size={13} color="#2dd4bf" />
-                <span>CivicBERT v2.4</span>
-              </span>
-              <span className="status-indicator">
-                <span className="pulse-dot" style={{ width: '6px', height: '6px' }} />
-                Online
-              </span>
+          <div className="system-info">
+            <ShieldCheck size={19} />
+
+            <div>
+              <strong>CivicPulse System</strong>
+              <p>Grievance Management</p>
             </div>
-            <p style={{ marginBottom: '10px' }}>
-              Simulated edge triage model active. Multi-label civic classifier.
-            </p>
-            <button
-              onClick={resetToDefaultData}
-              className="btn btn-outline btn-sm"
-              style={{
-                width: '100%',
-                fontSize: '0.72rem',
-                padding: '5px 8px',
-                borderColor: '#334155',
-                color: '#94a3b8',
-                backgroundColor: 'rgba(15, 23, 42, 0.6)'
-              }}
-              title="Reset complaints to initial sample dataset"
-            >
-              <RotateCcw size={12} />
-              <span>Reset Demo Ledger</span>
-            </button>
           </div>
         </div>
+
       </aside>
 
-      {/* Mobile Backdrop */}
       <div
-        className={`sidebar-overlay ${mobileOpen ? 'visible' : ''}`}
+        className={`sidebar-overlay ${
+          mobileOpen ? 'visible' : ''
+        }`}
         onClick={() => setMobileOpen(false)}
       />
     </>

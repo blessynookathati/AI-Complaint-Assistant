@@ -11,7 +11,7 @@ import { ComplaintManagement } from './pages/ComplaintManagement';
 import { AIAnalysis } from './pages/AIAnalysis';
 import { EmergencyAlerts } from './pages/EmergencyAlerts';
 import { HotspotAnalytics } from './pages/HotspotAnalytics';
-
+import './App.css';
 import './index.css';
 import './styles/components.css';
 
